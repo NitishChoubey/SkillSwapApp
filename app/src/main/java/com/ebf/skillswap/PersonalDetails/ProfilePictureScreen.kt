@@ -53,6 +53,7 @@ import coil.compose.rememberAsyncImagePainter
 import coil.compose.rememberImagePainter
 
 import com.ebf.skillswap.R
+import com.ebf.skillswap.navigation.Routes
 import com.ebf.skillswap.viewmodel.AuthViewModel
 
 
@@ -74,7 +75,9 @@ fun ProfilePictureScreen(modifier: Modifier , navHostController: NavHostControll
     LaunchedEffect(authViewModel.imageUploadSuccess) {
         if(authViewModel.imageUploadSuccess){
             Toast.makeText(context , "Image uploaded successfully!" , Toast.LENGTH_SHORT).show()
+            navHostController.navigate(Routes.MainScreen)
             authViewModel.imageUploadSuccess = false // resetting the flag
+
         }
     }
 

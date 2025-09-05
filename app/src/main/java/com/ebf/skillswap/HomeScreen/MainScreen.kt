@@ -1,5 +1,6 @@
 package com.ebf.skillswap.HomeScreen
 
+
 import android.icu.util.Calendar
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,21 +23,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
+
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
+import com.ebf.skillswap.HomeScreen.BottomBar
 import com.ebf.skillswap.R
+import com.ebf.skillswap.navigation.Routes
 
 @Composable
-fun HomeScreen(modifier: Modifier) {
+
+fun MainScreen(modifier : Modifier ,navController: NavController) {
 
 
 
 
-    Scaffold() { paddingValues ->
+    Scaffold(
+        bottomBar = {BottomBar(navController = navController as NavHostController)}
+    ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -60,7 +68,7 @@ fun HomeScreen(modifier: Modifier) {
                 .background(color = colorResource(id = R.color.backgroundcolorMainScreen))
                 .padding(top = 50.dp, start = 22.dp, end = 31.dp)
         ) {
-            Column() {
+            Column (){
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -82,39 +90,29 @@ fun HomeScreen(modifier: Modifier) {
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    "Hi , Welcome Back",
+                    text = "Hi , Welcome Back",
                     fontSize = 22.sp,
                     modifier = Modifier
                         .width(278.dp)
                         .height(22.dp),
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold ,
+                    color = Color.White ,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = greeting, fontSize = 15.sp)
+                Text(text = greeting, fontSize = 15.sp , color = Color.White)
 
                 Text(
                     "Swap , Learn , Grow",
                     fontSize = 30.sp,
                     modifier = Modifier.padding(start = 45.dp, top = 40.dp),
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
                 )
 
 
             }
         }
     }
-
-
-@Composable
-fun MainArea(){
-
-}
-
-
-
-
-
-
 
 
 //Dynamic Greeting ke liye function
@@ -133,3 +131,5 @@ private fun getGreetingMessage(): String {
         else -> "Good Night"
     }
 }
+
+

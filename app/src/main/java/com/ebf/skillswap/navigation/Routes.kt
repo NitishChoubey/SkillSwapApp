@@ -18,7 +18,7 @@ sealed class Routes {
     data object LoginScreen: Routes()
 
     @Serializable
-    data object HomeScreen: Routes()
+    data object MainScreen: Routes()
 
     @Serializable
     data object DOBScreen  : Routes()
@@ -31,6 +31,20 @@ sealed class Routes {
 
     @Serializable
     data object ProfilePictureScreen : Routes()
+
+    @Serializable
+    data object SearchScreen : Routes()
+
+    @Serializable
+    data object SkillMatchScreen : Routes()
+
+    @Serializable
+    data object ChatScreen : Routes()
+
+    @Serializable
+    data object UserProfileScreen : Routes()
+
+
 
 
 }

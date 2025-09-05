@@ -22,6 +22,8 @@ import com.ebf.skillswap.R
 
 import androidx.compose.foundation.background
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -31,20 +33,32 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.ebf.skillswap.navigation.Routes
 import kotlinx.coroutines.delay
 
 @Composable
 
-fun SplashScreen( modifier: Modifier ,  navHostController: NavHostController) {
+fun SplashScreen( modifier: Modifier ,  navController: NavHostController) {
 
-    LaunchedEffect(Unit){
+    //taking the instance of viewModel
+    val splashViewModel : SplashViewModel = viewModel()
+
+    //Listening the state of startDestination from viewModel
+    val startDestination by splashViewModel.startDestination.collectAsState()
+
+    LaunchedEffect(startDestination){
         delay(1000)
+        startDestination?.let{route ->
+            //Jaise hi viewModel bataye ki kahan jaana hai , navigate karein
+            navController.navigate(route){
+                popUpTo(navController.graph.startDestinationId){inclusive = true}
+            }
 
-        navHostController.navigate(Routes.JoinScreen){
-            popUpTo<Routes.SplashScreen>{inclusive = true}
         }
+
+
     }
 
     val jomhuriaRegularFontFamily = FontFamily(

@@ -21,4 +21,6 @@
     <color name="datepickercontainer">#FBEAA0</color>
     <color name="backgroundcolorMainScreen">#262833</color>
     <color name="backgroundcolor2MainScreen">#F1FFF3</color>
+    <color name="bottombabackgroundcolor">#DFF7E2</color>
+    <color name="selectediconcolor">#00D09E</color>
 </resources>
